@@ -34,8 +34,8 @@ jobs:
             ! -name 'README.md' \
             ! -name 'source-wiki' \
             -exec rm -rf {} +
-          cp -a source-wiki/. .
           rm -rf source-wiki/.git
+          cp -a source-wiki/. .
           rm -rf source-wiki
 
       - name: Commit and push changes
@@ -50,4 +50,4 @@ jobs:
             exit 0
           fi
           git commit -m "Sync Wiki content"
-          git push origin HEAD
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/Coolapk-Fan/wiki-copy.git" "HEAD:${GITHUB_REF_NAME}"
