@@ -32,6 +32,7 @@ jobs:
             ! -name '.git' \
             ! -name '.github' \
             ! -name 'README.md' \
+            ! -name 'source-wiki' \
             -exec rm -rf {} +
           cp -a source-wiki/. .
           rm -rf source-wiki/.git
